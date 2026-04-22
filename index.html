@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraShield | Ally Guardian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --p: #26A69A; --bg: #050505; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.08); }
+        * { box-sizing: border-box; }
+        body { background: var(--bg); color: #fff; font-family: 'Outfit', sans-serif; margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; background-image: radial-gradient(circle at 50% -20%, #1a2322 0%, #050505 60%); }
+        .container { width: 100%; max-width: 440px; padding-top: 20px; }
+        .glass-box { background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 32px; padding: 40px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        h1 { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: var(--p); margin-bottom: 8px; }
+        input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 16px; color: #fff; padding: 18px; width: 100%; text-align: center; font-size: 16px; margin-bottom: 20px; outline: none; font-family: inherit; }
+        button { background: var(--p); color: #000; border: none; padding: 18px; border-radius: 16px; width: 100%; font-weight: 800; cursor: pointer; font-family: inherit; font-size: 14px; }
+        .glass-item { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .badge { font-size: 9px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+    </style>
+</head>
+<body>
+    <div id="app" class="container"><div class="glass-box"><h2>CONNECTING TO MATRIX...</h2></div></div>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const token = urlParams.get('token');
+
+        // ✅ PROJECT ID FILLED IN
+        const API_URL = `https://eolxinsmqvbfjlvkbwod.supabase.co/functions/v1/ally-dashboard?token=${token}`;
+
+        let dashboardData = null;
+
+        async function init() {
+            if (!token) return document.getElementById('app').innerHTML = `<div class="glass-box"><h1 style="color:#FF5252">ACCESS DENIED</h1><p>Invalid handshake token.</p></div>`;
+            const isVerified = localStorage.getItem(`verified_${token}`);
+            if (!isVerified) return renderVerification();
+
+            const res = await fetch(API_URL);
+            if (!res.ok) {
+                localStorage.removeItem(`verified_${token}`);
+                return renderVerification("Session expired. Please re-verify.");
+            }
+            dashboardData = await res.json();
+            renderDashboard();
+        }
+
+        function renderVerification(errorMsg = "") {
+            document.getElementById('app').innerHTML = `
+                <div class="glass-box" style="margin-top: 50px;">
+                    <h1>IDENTITY CHECK</h1>
+                    <p style="opacity: 0.6; margin-bottom: 20px;">Please verify your registered Phone or Email.</p>
+                    <input type="text" id="v-input" placeholder="Enter Details">
+                    <button onclick="verify()">UNLOCK DASHBOARD</button>
+                    <p id="v-err" style="color:#FF5252; font-size:12px; margin-top:15px;">${errorMsg}</p>
+                </div>
+            `;
+        }
+
+        async function verify() {
+            const input = document.getElementById('v-input').value;
+            const btn = document.querySelector('button');
+            btn.innerText = "VERIFYING...";
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'VERIFY', input })
+            });
+            if (res.ok) {
+                localStorage.setItem(`verified_${token}`, "true");
+                init();
+            } else {
+                document.getElementById('v-err').innerText = "Verification failed. Check details.";
+                btn.innerText = "TRY AGAIN";
+            }
+        }
+
+        async function approve(requestId) {
+            const btn = document.getElementById('approve-btn');
+            btn.innerText = "AUTHORIZING...";
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'APPROVE', requestId })
+            });
+            if (res.ok) {
+                btn.style.backgroundColor = "#43a047";
+                btn.innerText = "AUTHORIZED";
+                setTimeout(init, 1500);
+            }
+        }
+
+        function renderDashboard() {
+            let logs = dashboardData.ledger.map(item => `
+                <div class="glass-item">
+                    <div style="font-size: 14px; font-weight: 500;">
+                        <span class="badge" style="background:#26A69A; color:#000">${item.type}</span> ${item.description}
+                    </div>
+                </div>
+            `).join('') || '<div style="opacity:0.5; text-align:center;">No activity logs found.</div>';
+
+            let pending = dashboardData.pendingRequests.length > 0 ? `
+                <div class="glass-box" style="margin-top:20px; border-color:#FF5252;">
+                    <h3 style="color:#FF5252; margin-top:0;">⚠️ APPROVAL REQUIRED</h3>
+                    <p>User requests: <b>${dashboardData.pendingRequests[0].permission_type}</b></p>
+                    <button id="approve-btn" onclick="approve('${dashboardData.pendingRequests[0].id}')">AUTHENTICATE ACCESS</button>
+                </div>
+            ` : '';
+
+            document.getElementById('app').innerHTML = `
+                <div style="text-align:center; margin-bottom:30px;">
+                    <h1 style="font-size:28px;">AURASHIELD</h1>
+                    <div style="font-size:10px; opacity:0.4; letter-spacing:2px;">GUARDIAN PROTOCOL ACTIVE</div>
+                </div>
+                <div class="glass-box" style="margin-bottom:20px;">
+                    <div style="font-size:11px; opacity:0.4; letter-spacing:2px; text-transform:uppercase;">Verified Streak</div>
+                    <div style="font-size:64px; font-weight:800; color:var(--p);">${dashboardData.streakHours}h</div>
+                </div>
+                <div style="font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin: 32px 0 16px 0;">LIVE LEDGER</div>
+                ${logs} ${pending}
+            `;
+        }
+
+        init();
+    </script>
+</body>
+</html>
