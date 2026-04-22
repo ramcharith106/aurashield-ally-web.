@@ -1,125 +1,675 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AuraShield | Ally Guardian</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root { --p: #26A69A; --bg: #050505; --glass: rgba(255, 255, 255, 0.03); --border: rgba(255, 255, 255, 0.08); }
-        * { box-sizing: border-box; }
-        body { background: var(--bg); color: #fff; font-family: 'Outfit', sans-serif; margin: 0; padding: 20px; min-height: 100vh; display: flex; justify-content: center; background-image: radial-gradient(circle at 50% -20%, #1a2322 0%, #050505 60%); }
-        .container { width: 100%; max-width: 440px; padding-top: 20px; }
-        .glass-box { background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--border); border-radius: 32px; padding: 40px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
-        h1 { font-size: 22px; font-weight: 800; letter-spacing: 3px; color: var(--p); margin-bottom: 8px; }
-        input { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 16px; color: #fff; padding: 18px; width: 100%; text-align: center; font-size: 16px; margin-bottom: 20px; outline: none; font-family: inherit; }
-        button { background: var(--p); color: #000; border: none; padding: 18px; border-radius: 16px; width: 100%; font-weight: 800; cursor: pointer; font-family: inherit; font-size: 14px; }
-        .glass-item { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-        .badge { font-size: 9px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraShield | Sanctuary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #26A69A;
+      --teal-glow: rgba(38, 166, 154, 0.35);
+      --red: #FF4C4C;
+      --red-glow: rgba(255, 76, 76, 0.3);
+      --gold: #FFD166;
+      --bg: #030508;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-hover: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.07);
+      --border-bright: rgba(255, 255, 255, 0.15);
+      --text: #F0F4F8;
+      --text-dim: rgba(240, 244, 248, 0.45);
+      --text-faint: rgba(240, 244, 248, 0.2);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ─── Animated background orbs ─── */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 20s ease-in-out infinite alternate;
+    }
+    .bg-orb-1 { width: 600px; height: 600px; top: -200px; left: -150px; background: radial-gradient(circle, rgba(38,166,154,0.18) 0%, transparent 70%); animation-duration: 22s; }
+    .bg-orb-2 { width: 500px; height: 500px; bottom: -100px; right: -100px; background: radial-gradient(circle, rgba(91,56,255,0.14) 0%, transparent 70%); animation-duration: 28s; animation-delay: -8s; }
+    .bg-orb-3 { width: 350px; height: 350px; top: 40%; left: 50%; background: radial-gradient(circle, rgba(255,76,76,0.08) 0%, transparent 70%); animation-duration: 18s; animation-delay: -4s; }
+
+    @keyframes drift {
+      from { transform: translate(0px, 0px) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* ─── Grid mesh overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(38,166,154,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38,166,154,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── Layout ─── */
+    #app {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    /* ─── Glass card ─── */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(60px) saturate(160%);
+      -webkit-backdrop-filter: blur(60px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .glass-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    /* ─── Logo / Header ─── */
+    .logo-area {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .logo-icon {
+      width: 56px; height: 56px;
+      margin: 0 auto 14px;
+      background: radial-gradient(circle at 30% 30%, rgba(38,166,154,0.5), rgba(38,166,154,0.05));
+      border: 1px solid var(--teal-glow);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 0 30px var(--teal-glow);
+      animation: pulse-shield 4s ease-in-out infinite;
+    }
+    @keyframes pulse-shield {
+      0%,100% { box-shadow: 0 0 20px var(--teal-glow); }
+      50%      { box-shadow: 0 0 50px rgba(38,166,154,0.5); }
+    }
+    .logo-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .logo-sub {
+      font-size: 13px;
+      color: var(--text-faint);
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+
+    /* ─── Streak metric ─── */
+    .streak-card {
+      text-align: center;
+      padding: 36px 24px;
+      margin-bottom: 16px;
+      border-color: rgba(38,166,154,0.2);
+      box-shadow: 0 0 60px rgba(38,166,154,0.07), inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .streak-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .streak-value {
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, #26A69A 0%, #4DD0C4 50%, #80DEEA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 20px rgba(38,166,154,0.5));
+    }
+    .streak-unit {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+
+    /* ─── Section label ─── */
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      margin: 28px 0 12px 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── BREACH alert card ─── */
+    .breach-card {
+      border-color: rgba(255,76,76,0.3);
+      box-shadow: 0 0 40px rgba(255,76,76,0.08);
+      margin-bottom: 16px;
+      animation: breach-pulse 2s ease-in-out infinite;
+    }
+    @keyframes breach-pulse {
+      0%,100% { box-shadow: 0 0 30px rgba(255,76,76,0.08); }
+      50%      { box-shadow: 0 0 60px rgba(255,76,76,0.2); }
+    }
+    .breach-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .breach-badge {
+      background: rgba(255,76,76,0.15);
+      border: 1px solid rgba(255,76,76,0.3);
+      color: var(--red);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+    .breach-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--red);
+    }
+    .breach-site {
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text);
+      word-break: break-all;
+      margin-bottom: 8px;
+    }
+    .breach-time {
+      font-size: 13px;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .breach-time span.dot {
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      display: inline-block;
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
+
+    /* ─── Approval request card ─── */
+    .approval-card {
+      border-color: rgba(255, 209, 102, 0.25);
+      box-shadow: 0 0 40px rgba(255, 209, 102, 0.06);
+      margin-bottom: 16px;
+    }
+    .approval-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .approval-detail {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .approval-time {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 20px;
+    }
+    .btn-approve {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #26A69A 0%, #1de9b6 100%);
+      color: #000;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 30px rgba(38,166,154,0.4);
+    }
+    .btn-approve:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 40px rgba(38,166,154,0.5); }
+    .btn-approve:active { transform: scale(0.98); }
+    .btn-approve:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    /* ─── Ledger item ─── */
+    .ledger-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 10px;
+      transition: background 0.2s;
+    }
+    .ledger-item:hover { background: var(--glass-hover); }
+    .ledger-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .ledger-icon.breach   { background: rgba(255,76,76,0.12); border: 1px solid rgba(255,76,76,0.2); }
+    .ledger-icon.intervention { background: rgba(38,166,154,0.12); border: 1px solid rgba(38,166,154,0.2); }
+    .ledger-icon.purchase { background: rgba(255,209,102,0.12); border: 1px solid rgba(255,209,102,0.2); }
+    .ledger-icon.streak   { background: rgba(91,56,255,0.12); border: 1px solid rgba(91,56,255,0.2); }
+    .ledger-icon.other    { background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
+    .ledger-body { flex: 1; min-width: 0; }
+    .ledger-desc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .ledger-desc .breach-highlight {
+      color: var(--red);
+      font-weight: 700;
+    }
+    .ledger-meta {
+      font-size: 11px;
+      color: var(--text-faint);
+      margin-top: 3px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .tag-breach { background: rgba(255,76,76,0.15); color: #FF6B6B; border: 1px solid rgba(255,76,76,0.2); }
+    .tag-intervention { background: rgba(38,166,154,0.15); color: #26A69A; border: 1px solid rgba(38,166,154,0.2); }
+    .tag-streak { background: rgba(91,56,255,0.15); color: #9C7FFF; border: 1px solid rgba(91,56,255,0.2); }
+    .tag-purchase { background: rgba(255,209,102,0.15); color: #FFD166; border: 1px solid rgba(255,209,102,0.2); }
+    .tag-other { background: rgba(255,255,255,0.07); color: var(--text-dim); border: 1px solid var(--border); }
+
+    /* ─── Empty state ─── */
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-faint);
+      font-size: 14px;
+    }
+
+    /* ─── Identity check (Verify screen) ─── */
+    .verify-card { margin-top: 16vh; }
+    .verify-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: var(--teal);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .verify-sub {
+      font-size: 14px;
+      color: var(--text-dim);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+    .verify-input {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border-bright);
+      border-radius: 16px;
+      color: var(--text);
+      padding: 18px 20px;
+      font-size: 16px;
+      font-family: 'Outfit', sans-serif;
+      text-align: center;
+      outline: none;
+      margin-bottom: 16px;
+      transition: border-color 0.3s;
+    }
+    .verify-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(38,166,154,0.15); }
+    .verify-err {
+      color: var(--red);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+
+    /* ─── Pulse loading ─── */
+    .loading-dots span {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      margin: 0 3px;
+      animation: loading 1.2s ease-in-out infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes loading { 0%,100% { transform: scale(0.6); opacity: 0.3; } 50% { transform: scale(1); opacity: 1; } }
+
+    .connecting {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      color: var(--text-faint);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(38,166,154,0.3); border-radius: 2px; }
+  </style>
 </head>
 <body>
-    <div id="app" class="container"><div class="glass-box"><h2>CONNECTING TO MATRIX...</h2></div></div>
-    <script>
-        const urlParams = new URLSearchParams(window.location.search);
-        const token = urlParams.get('token');
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
 
-        // ✅ PROJECT ID FILLED IN
-        const API_URL = `https://eolxinsmqvbfjlvkbwod.supabase.co/functions/v1/ally-dashboard?token=${token}`;
+  <div id="app">
+    <div class="connecting">
+      <div class="loading-dots"><span></span><span></span><span></span></div>
+      <div>CONNECTING TO SANCTUARY</div>
+    </div>
+  </div>
 
-        let dashboardData = null;
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const token = urlParams.get('token');
+    const API_URL = `https://eolxinsmqvbfjlvkbwod.supabase.co/functions/v1/ally-dashboard?token=${token}`;
 
-        async function init() {
-            if (!token) return document.getElementById('app').innerHTML = `<div class="glass-box"><h1 style="color:#FF5252">ACCESS DENIED</h1><p>Invalid handshake token.</p></div>`;
-            const isVerified = localStorage.getItem(`verified_${token}`);
-            if (!isVerified) return renderVerification();
+    let dashboardData = null;
 
-            const res = await fetch(API_URL);
-            if (!res.ok) {
-                localStorage.removeItem(`verified_${token}`);
-                return renderVerification("Session expired. Please re-verify.");
-            }
-            dashboardData = await res.json();
-            renderDashboard();
+    async function init() {
+      if (!token) {
+        renderApp(`
+          <div class="glass-card" style="text-align:center; margin-top:80px; padding:48px 32px;">
+            <div style="font-size:40px;margin-bottom:16px;">🔒</div>
+            <div class="verify-title" style="color:var(--red)">ACCESS DENIED</div>
+            <div class="verify-sub">No handshake token provided.<br>Open the link from AuraShield app.</div>
+          </div>`);
+        return;
+      }
+
+      const isVerified = localStorage.getItem(`verified_${token}`);
+      if (!isVerified) { renderVerification(); return; }
+
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) {
+          localStorage.removeItem(`verified_${token}`);
+          renderVerification('Session expired. Please re-verify.');
+          return;
         }
+        dashboardData = await res.json();
+        renderDashboard();
+      } catch(e) {
+        renderApp(`
+          <div class="glass-card" style="text-align:center;margin-top:80px;padding:48px;">
+            <div style="font-size:36px;margin-bottom:16px">⚡</div>
+            <div class="verify-title" style="color:var(--red)">CONNECTION ERROR</div>
+            <div class="verify-sub">${e.message}</div>
+          </div>`);
+      }
+    }
 
-        function renderVerification(errorMsg = "") {
-            document.getElementById('app').innerHTML = `
-                <div class="glass-box" style="margin-top: 50px;">
-                    <h1>IDENTITY CHECK</h1>
-                    <p style="opacity: 0.6; margin-bottom: 20px;">Please verify your registered Phone or Email.</p>
-                    <input type="text" id="v-input" placeholder="Enter Details">
-                    <button onclick="verify()">UNLOCK DASHBOARD</button>
-                    <p id="v-err" style="color:#FF5252; font-size:12px; margin-top:15px;">${errorMsg}</p>
-                </div>
-            `;
+    function renderVerification(errorMsg = '') {
+      renderApp(`
+        <div class="logo-area" style="margin-top:10vh;">
+          <div class="logo-icon">🛡</div>
+          <div class="logo-title">AuraShield Sanctuary</div>
+          <div class="logo-sub">Guardian Protocol</div>
+        </div>
+        <div class="glass-card verify-card">
+          <div class="verify-title">IDENTITY CHECK</div>
+          <div class="verify-sub">Enter your registered phone number or email<br>to unlock this session.</div>
+          <input class="verify-input" type="text" id="v-input" placeholder="Phone or Email" autocomplete="off">
+          <button class="btn-approve" id="v-btn" onclick="verify()">UNLOCK SANCTUARY</button>
+          <div class="verify-err" id="v-err">${errorMsg}</div>
+        </div>`);
+    }
+
+    async function verify() {
+      const input = document.getElementById('v-input').value.trim();
+      if (!input) return;
+      const btn = document.getElementById('v-btn');
+      btn.disabled = true;
+      btn.textContent = 'VERIFYING...';
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'VERIFY', input })
+        });
+        if (res.ok) {
+          localStorage.setItem(`verified_${token}`, 'true');
+          init();
+        } else {
+          document.getElementById('v-err').textContent = 'Verification failed. Check your details.';
+          btn.disabled = false;
+          btn.textContent = 'TRY AGAIN';
         }
+      } catch(e) {
+        document.getElementById('v-err').textContent = 'Network error. Please retry.';
+        btn.disabled = false;
+        btn.textContent = 'RETRY';
+      }
+    }
 
-        async function verify() {
-            const input = document.getElementById('v-input').value;
-            const btn = document.querySelector('button');
-            btn.innerText = "VERIFYING...";
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'VERIFY', input })
-            });
-            if (res.ok) {
-                localStorage.setItem(`verified_${token}`, "true");
-                init();
-            } else {
-                document.getElementById('v-err').innerText = "Verification failed. Check details.";
-                btn.innerText = "TRY AGAIN";
-            }
+    async function approve(requestId) {
+      const btn = document.getElementById(`btn-${requestId}`);
+      btn.disabled = true;
+      btn.textContent = 'AUTHORIZING...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'APPROVE', requestId })
+        });
+        if (res.ok) {
+          btn.style.background = 'linear-gradient(135deg, #388E3C, #66BB6A)';
+          btn.style.boxShadow = '0 4px 20px rgba(102,187,106,0.4)';
+          btn.textContent = '✓ AUTHORIZATION GRANTED';
+          setTimeout(init, 2000);
+        } else {
+          btn.disabled = false;
+          btn.textContent = 'RETRY';
         }
+      } catch(e) {
+        btn.disabled = false;
+        btn.textContent = 'RETRY';
+      }
+    }
 
-        async function approve(requestId) {
-            const btn = document.getElementById('approve-btn');
-            btn.innerText = "AUTHORIZING...";
-            const res = await fetch(API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ action: 'APPROVE', requestId })
-            });
-            if (res.ok) {
-                btn.style.backgroundColor = "#43a047";
-                btn.innerText = "AUTHORIZED";
-                setTimeout(init, 1500);
-            }
-        }
+    function formatDesc(type, description) {
+      if (type === 'BREACH') {
+        // Parse "STREAK BROKEN @ 2026-04-22 14:05:11 — Site: pornhub.com"
+        const timeMatch = description.match(/@ ([^—]+)/);
+        const siteMatch = description.match(/Site: (.+)/);
+        const time = timeMatch ? timeMatch[1].trim() : '';
+        const site = siteMatch ? siteMatch[1].trim() : description;
+        return { time, site, isBreach: true };
+      }
+      // For permission requests: "Lower AI Sensitivity to LENIENT"
+      return { time: '', site: description, isBreach: false };
+    }
 
-        function renderDashboard() {
-            let logs = dashboardData.ledger.map(item => `
-                <div class="glass-item">
-                    <div style="font-size: 14px; font-weight: 500;">
-                        <span class="badge" style="background:#26A69A; color:#000">${item.type}</span> ${item.description}
-                    </div>
+    function ledgerIcon(type) {
+      const map = { BREACH:'💥', INTERVENTION:'🛡', PURCHASE:'⚡', STREAK:'🏆' };
+      return map[type] || '📋';
+    }
+    function ledgerIconClass(type) {
+      const map = { BREACH:'breach', INTERVENTION:'intervention', PURCHASE:'purchase', STREAK:'streak' };
+      return map[type] || 'other';
+    }
+    function tagClass(type) {
+      const map = { BREACH:'tag-breach', INTERVENTION:'tag-intervention', PURCHASE:'tag-purchase', STREAK:'tag-streak' };
+      return map[type] || 'tag-other';
+    }
+
+    function renderDashboard() {
+      const d = dashboardData;
+
+      // ── Latest breach (if any) ──
+      const latestBreach = d.ledger.find(i => i.type === 'BREACH');
+      let breachBlock = '';
+      if (latestBreach) {
+        const { time, site } = formatDesc('BREACH', latestBreach.description);
+        const insertedAt = latestBreach.inserted_at
+          ? new Date(latestBreach.inserted_at).toLocaleString()
+          : time;
+        breachBlock = `
+          <div class="glass-card breach-card">
+            <div class="breach-header">
+              <span class="breach-badge">🚨 STREAK BROKEN</span>
+            </div>
+            <div class="breach-site">${site}</div>
+            <div class="breach-time">
+              <span class="dot"></span>
+              ${time || insertedAt}
+            </div>
+          </div>`;
+      }
+
+      // ── Pending approval requests ──
+      let pendingBlocks = '';
+      if (d.pendingRequests && d.pendingRequests.length > 0) {
+        pendingBlocks = d.pendingRequests.map(req => {
+          const reqTime = req.requested_at
+            ? new Date(req.requested_at).toLocaleString()
+            : (req.created_at ? new Date(req.created_at).toLocaleString() : 'Just now');
+          const detail = req.details || req.permission_type;
+          return `
+            <div class="glass-card approval-card">
+              <div class="approval-type">⚙️ ENGINE ROOM — APPROVAL REQUIRED</div>
+              <div class="approval-detail">${detail}</div>
+              <div class="approval-time">📅 Requested at ${reqTime}</div>
+              <button class="btn-approve" id="btn-${req.id}" onclick="approve('${req.id}')">
+                AUTHENTICATE CHANGE
+              </button>
+            </div>`;
+        }).join('');
+      }
+
+      // ── Ledger items ──
+      const ledgerHtml = d.ledger.length > 0
+        ? d.ledger.map(item => {
+            const { time, site, isBreach } = formatDesc(item.type, item.description);
+            const insertedAt = item.inserted_at
+              ? new Date(item.inserted_at).toLocaleString()
+              : '';
+            const descHtml = isBreach
+              ? `<span class="breach-highlight">${site}</span>`
+              : item.description;
+            return `
+              <div class="ledger-item">
+                <div class="ledger-icon ${ledgerIconClass(item.type)}">${ledgerIcon(item.type)}</div>
+                <div class="ledger-body">
+                  <div class="ledger-desc">
+                    <span class="tag ${tagClass(item.type)}">${item.type}</span>
+                    ${descHtml}
+                  </div>
+                  ${insertedAt ? `<div class="ledger-meta">${insertedAt}</div>` : ''}
                 </div>
-            `).join('') || '<div style="opacity:0.5; text-align:center;">No activity logs found.</div>';
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">No activity recorded yet.</div>';
 
-            let pending = dashboardData.pendingRequests.length > 0 ? `
-                <div class="glass-box" style="margin-top:20px; border-color:#FF5252;">
-                    <h3 style="color:#FF5252; margin-top:0;">⚠️ APPROVAL REQUIRED</h3>
-                    <p>User requests: <b>${dashboardData.pendingRequests[0].permission_type}</b></p>
-                    <button id="approve-btn" onclick="approve('${dashboardData.pendingRequests[0].id}')">AUTHENTICATE ACCESS</button>
-                </div>
-            ` : '';
+      renderApp(`
+        <div class="logo-area">
+          <div class="logo-icon">🛡</div>
+          <div class="logo-title">AuraShield Sanctuary</div>
+          <div class="logo-sub">GUARDIAN PROTOCOL ACTIVE</div>
+        </div>
 
-            document.getElementById('app').innerHTML = `
-                <div style="text-align:center; margin-bottom:30px;">
-                    <h1 style="font-size:28px;">AURASHIELD</h1>
-                    <div style="font-size:10px; opacity:0.4; letter-spacing:2px;">GUARDIAN PROTOCOL ACTIVE</div>
-                </div>
-                <div class="glass-box" style="margin-bottom:20px;">
-                    <div style="font-size:11px; opacity:0.4; letter-spacing:2px; text-transform:uppercase;">Verified Streak</div>
-                    <div style="font-size:64px; font-weight:800; color:var(--p);">${dashboardData.streakHours}h</div>
-                </div>
-                <div style="font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,0.3); margin: 32px 0 16px 0;">LIVE LEDGER</div>
-                ${logs} ${pending}
-            `;
-        }
+        <div class="glass-card streak-card">
+          <div class="streak-label">Clean Streak</div>
+          <div class="streak-value">${d.streakHours}</div>
+          <div class="streak-unit">HOURS STRONG</div>
+        </div>
 
-        init();
-    </script>
+        ${breachBlock}
+
+        ${pendingBlocks ? '<div class="section-label">Awaiting Your Authorization</div>' + pendingBlocks : ''}
+
+        <div class="section-label">Live Ledger</div>
+        ${ledgerHtml}
+      `);
+    }
+
+    function renderApp(html) {
+      document.getElementById('app').innerHTML = html;
+    }
+
+    // Auto refresh every 30 seconds
+    init();
+    setInterval(() => {
+      if (localStorage.getItem(`verified_${token}`)) init();
+    }, 30000);
+  </script>
 </body>
 </html>
