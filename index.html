@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AuraShield | Sanctuary</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --teal: #26A69A;
@@ -24,7 +24,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    
     body {
       background: var(--bg);
       color: var(--text);
@@ -52,7 +52,6 @@
       to   { transform: translate(40px, 30px) scale(1.08); }
     }
 
-    /* ─── Grid mesh overlay ─── */
     body::before {
       content: '';
       position: fixed;
@@ -65,7 +64,6 @@
       z-index: 0;
     }
 
-    /* ─── Layout ─── */
     #app {
       position: relative;
       z-index: 1;
@@ -94,340 +92,198 @@
       background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
       pointer-events: none;
     }
-    .glass-card:hover {
-      border-color: var(--border-bright);
-    }
 
     /* ─── Logo / Header ─── */
-    .logo-area {
-      text-align: center;
-      margin-bottom: 32px;
-    }
+    .logo-area { text-align: center; margin-bottom: 32px; }
     .logo-icon {
-      width: 56px; height: 56px;
-      margin: 0 auto 14px;
+      width: 56px; height: 56px; margin: 0 auto 14px;
       background: radial-gradient(circle at 30% 30%, rgba(38,166,154,0.5), rgba(38,166,154,0.05));
-      border: 1px solid var(--teal-glow);
-      border-radius: 18px;
+      border: 1px solid var(--teal-glow); border-radius: 18px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 26px;
-      box-shadow: 0 0 30px var(--teal-glow);
+      font-size: 26px; box-shadow: 0 0 30px var(--teal-glow);
       animation: pulse-shield 4s ease-in-out infinite;
     }
     @keyframes pulse-shield {
       0%,100% { box-shadow: 0 0 20px var(--teal-glow); }
       50%      { box-shadow: 0 0 50px rgba(38,166,154,0.5); }
     }
-    .logo-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      color: var(--teal);
-      text-transform: uppercase;
-    }
-    .logo-sub {
-      font-size: 13px;
-      color: var(--text-faint);
-      letter-spacing: 1.5px;
-      margin-top: 4px;
-    }
+    .logo-title { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: var(--teal); text-transform: uppercase; }
+    .logo-sub { font-size: 13px; color: var(--text-faint); letter-spacing: 1.5px; margin-top: 4px; }
 
     /* ─── Streak metric ─── */
     .streak-card {
-      text-align: center;
-      padding: 36px 24px;
-      margin-bottom: 16px;
-      border-color: rgba(38,166,154,0.2);
-      box-shadow: 0 0 60px rgba(38,166,154,0.07), inset 0 1px 0 rgba(255,255,255,0.07);
+      text-align: center; padding: 36px 24px; margin-bottom: 16px;
+      border-color: rgba(38,166,154,0.2); box-shadow: 0 0 60px rgba(38,166,154,0.07), inset 0 1px 0 rgba(255,255,255,0.07);
     }
-    .streak-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      color: var(--text-faint);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+    .streak-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; color: var(--text-faint); text-transform: uppercase; margin-bottom: 12px; }
     .streak-value {
-      font-size: 80px;
-      font-weight: 900;
-      line-height: 1;
+      font-size: 80px; font-weight: 900; line-height: 1;
       background: linear-gradient(135deg, #26A69A 0%, #4DD0C4 50%, #80DEEA 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      filter: drop-shadow(0 0 20px rgba(38,166,154,0.5));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 20px rgba(38,166,154,0.5));
     }
-    .streak-unit {
-      font-size: 18px;
-      font-weight: 300;
-      color: var(--text-dim);
-      letter-spacing: 2px;
-      margin-top: 6px;
-    }
+    .streak-unit { font-size: 18px; font-weight: 300; color: var(--text-dim); letter-spacing: 2px; margin-top: 6px; }
 
-    /* ─── Section label ─── */
     .section-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: var(--text-faint);
-      text-transform: uppercase;
-      margin: 28px 0 12px 4px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--text-faint); text-transform: uppercase;
+      margin: 28px 0 12px 4px; display: flex; align-items: center; gap: 10px;
     }
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     /* ─── BREACH alert card ─── */
-    .breach-card {
-      border-color: rgba(255,76,76,0.3);
-      box-shadow: 0 0 40px rgba(255,76,76,0.08);
-      margin-bottom: 16px;
-      animation: breach-pulse 2s ease-in-out infinite;
-    }
-    @keyframes breach-pulse {
-      0%,100% { box-shadow: 0 0 30px rgba(255,76,76,0.08); }
-      50%      { box-shadow: 0 0 60px rgba(255,76,76,0.2); }
-    }
-    .breach-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    .breach-badge {
-      background: rgba(255,76,76,0.15);
-      border: 1px solid rgba(255,76,76,0.3);
-      color: var(--red);
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-    .breach-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--red);
-    }
-    .breach-site {
-      font-size: 22px;
-      font-weight: 700;
-      font-family: 'Space Grotesk', sans-serif;
-      color: var(--text);
-      word-break: break-all;
-      margin-bottom: 8px;
-    }
-    .breach-time {
-      font-size: 13px;
-      color: var(--text-dim);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .breach-time span.dot {
-      width: 6px; height: 6px;
-      background: var(--red);
-      border-radius: 50%;
-      display: inline-block;
-      animation: blink 1.2s ease-in-out infinite;
-    }
+    .breach-card { border-color: rgba(255,76,76,0.3); box-shadow: 0 0 40px rgba(255,76,76,0.08); margin-bottom: 16px; animation: breach-pulse 2s ease-in-out infinite; }
+    @keyframes breach-pulse { 0%,100% { box-shadow: 0 0 30px rgba(255,76,76,0.08); } 50% { box-shadow: 0 0 60px rgba(255,76,76,0.2); } }
+    .breach-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .breach-badge { background: rgba(255,76,76,0.15); border: 1px solid rgba(255,76,76,0.3); color: var(--red); font-size: 9px; font-weight: 800; letter-spacing: 2px; padding: 4px 10px; border-radius: 20px; }
+    .breach-site { font-size: 22px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--text); word-break: break-all; margin-bottom: 8px; }
+    .breach-time { font-size: 13px; color: var(--text-dim); display: flex; align-items: center; gap: 6px; }
+    .breach-time span.dot { width: 6px; height: 6px; background: var(--red); border-radius: 50%; display: inline-block; animation: blink 1.2s ease-in-out infinite; }
     @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0.2; } }
 
-    /* ─── Approval request card ─── */
-    .approval-card {
-      border-color: rgba(255, 209, 102, 0.25);
-      box-shadow: 0 0 40px rgba(255, 209, 102, 0.06);
-      margin-bottom: 16px;
-    }
-    .approval-type {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .approval-detail {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-    .approval-time {
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-bottom: 20px;
-    }
-    .btn-approve {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #26A69A 0%, #1de9b6 100%);
-      color: #000;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 4px 30px rgba(38,166,154,0.4);
-    }
-    .btn-approve:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 8px 40px rgba(38,166,154,0.5); }
-    .btn-approve:active { transform: scale(0.98); }
-    .btn-approve:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
     /* ─── Ledger item ─── */
-    .ledger-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px 20px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      margin-bottom: 10px;
-      transition: background 0.2s;
-    }
+    .ledger-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 20px; background: var(--glass); border: 1px solid var(--border); border-radius: 18px; margin-bottom: 10px; transition: background 0.2s; }
     .ledger-item:hover { background: var(--glass-hover); }
-    .ledger-icon {
-      width: 36px; height: 36px; flex-shrink: 0;
-      border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px;
-    }
+    .ledger-icon { width: 36px; height: 36px; flex-shrink: 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
     .ledger-icon.breach   { background: rgba(255,76,76,0.12); border: 1px solid rgba(255,76,76,0.2); }
     .ledger-icon.intervention { background: rgba(38,166,154,0.12); border: 1px solid rgba(38,166,154,0.2); }
     .ledger-icon.purchase { background: rgba(255,209,102,0.12); border: 1px solid rgba(255,209,102,0.2); }
     .ledger-icon.streak   { background: rgba(91,56,255,0.12); border: 1px solid rgba(91,56,255,0.2); }
     .ledger-icon.other    { background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
     .ledger-body { flex: 1; min-width: 0; }
-    .ledger-desc {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      line-height: 1.5;
-      word-break: break-word;
-    }
-    .ledger-desc .breach-highlight {
-      color: var(--red);
-      font-weight: 700;
-    }
-    .ledger-meta {
-      font-size: 11px;
-      color: var(--text-faint);
-      margin-top: 3px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
+    .ledger-desc { font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.5; word-break: break-word; }
+    .ledger-desc .breach-highlight { color: var(--red); font-weight: 700; }
+    .ledger-meta { font-size: 11px; color: var(--text-faint); margin-top: 3px; }
+    .tag { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; padding: 2px 7px; border-radius: 6px; margin-right: 6px; vertical-align: middle; }
     .tag-breach { background: rgba(255,76,76,0.15); color: #FF6B6B; border: 1px solid rgba(255,76,76,0.2); }
     .tag-intervention { background: rgba(38,166,154,0.15); color: #26A69A; border: 1px solid rgba(38,166,154,0.2); }
     .tag-streak { background: rgba(91,56,255,0.15); color: #9C7FFF; border: 1px solid rgba(91,56,255,0.2); }
     .tag-purchase { background: rgba(255,209,102,0.15); color: #FFD166; border: 1px solid rgba(255,209,102,0.2); }
     .tag-other { background: rgba(255,255,255,0.07); color: var(--text-dim); border: 1px solid var(--border); }
 
-    /* ─── Empty state ─── */
-    .empty-state {
-      text-align: center;
-      padding: 40px;
-      color: var(--text-faint);
-      font-size: 14px;
-    }
+    .empty-state { text-align: center; padding: 40px; color: var(--text-faint); font-size: 14px; }
 
-    /* ─── Identity check (Verify screen) ─── */
-    .verify-card { margin-top: 16vh; }
-    .verify-title {
+    /* ─── Real-Time Authorization Popup Modal ─── */
+    .auth-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .auth-overlay.active { opacity: 1; pointer-events: auto; }
+    
+    .auth-popup {
+      background: rgba(20, 20, 25, 0.65);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+      border-radius: 32px;
+      width: 90%; max-width: 400px;
+      padding: 40px 24px;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .auth-overlay.active .auth-popup { transform: translateY(0); }
+
+    .auth-icon {
+      font-size: 40px; margin-bottom: 20px;
+      text-shadow: 0 0 20px rgba(255, 209, 102, 0.5);
+    }
+    
+    .auth-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 3px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 12px;
+    }
+    
+    .auth-setting {
+      font-size: 20px; font-weight: 600; color: white;
+      margin-bottom: 8px; line-height: 1.4;
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 4px;
-      color: var(--teal);
-      text-align: center;
-      margin-bottom: 8px;
     }
-    .verify-sub {
-      font-size: 14px;
-      color: var(--text-dim);
-      text-align: center;
-      margin-bottom: 28px;
-      line-height: 1.6;
-    }
-    .verify-input {
-      width: 100%;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border-bright);
-      border-radius: 16px;
-      color: var(--text);
-      padding: 18px 20px;
-      font-size: 16px;
-      font-family: 'Outfit', sans-serif;
-      text-align: center;
-      outline: none;
-      margin-bottom: 16px;
-      transition: border-color 0.3s;
-    }
-    .verify-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(38,166,154,0.15); }
-    .verify-err {
-      color: var(--red);
-      font-size: 12px;
-      text-align: center;
-      margin-top: 12px;
-      min-height: 18px;
+    
+    .auth-time {
+      font-size: 13px; color: var(--text-dim); margin-bottom: 40px;
     }
 
-    /* ─── Pulse loading ─── */
-    .loading-dots span {
-      display: inline-block;
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--teal);
-      margin: 0 3px;
-      animation: loading 1.2s ease-in-out infinite;
+    /* ─── Call-Screen Slider ─── */
+    .slider-track {
+      position: relative;
+      height: 70px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 35px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+      user-select: none; -webkit-user-select: none;
     }
-    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
-    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    .slider-text {
+      position: absolute;
+      width: 100%; display: flex; justify-content: space-between;
+      padding: 0 24px; pointer-events: none;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    }
+    .slider-text .deny { color: var(--red); opacity: 0.7; }
+    .slider-text .approve { color: var(--teal); opacity: 0.7; }
+
+    .slider-puck {
+      position: absolute;
+      width: 56px; height: 56px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      cursor: grab;
+      top: 6px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      color: white; font-size: 24px;
+      transition: transform 0s; /* Handled by JS */
+    }
+    .slider-puck:active { cursor: grabbing; }
+    .slider-puck.animate-snap { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s; }
+
+    /* Setup/Loading States */
+    .loading-dots span { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); margin: 0 3px; animation: loading 1.2s ease-in-out infinite; }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; } .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes loading { 0%,100% { transform: scale(0.6); opacity: 0.3; } 50% { transform: scale(1); opacity: 1; } }
+    .connecting { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; color: var(--text-faint); font-size: 12px; letter-spacing: 2px; }
 
-    .connecting {
-      min-height: 60vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      color: var(--text-faint);
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    /* ─── Scrollbar ─── */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(38,166,154,0.3); border-radius: 2px; }
+    .verify-card { margin-top: 16vh; }
+    .verify-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 4px; color: var(--teal); text-align: center; margin-bottom: 8px; }
+    .verify-sub { font-size: 14px; color: var(--text-dim); text-align: center; margin-bottom: 28px; line-height: 1.6; }
+    .verify-input { width: 100%; background: rgba(255,255,255,0.04); border: 1px solid var(--border-bright); border-radius: 16px; color: var(--text); padding: 18px 20px; font-size: 16px; font-family: 'Outfit', sans-serif; text-align: center; outline: none; margin-bottom: 16px; transition: border-color 0.3s; }
+    .verify-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(38,166,154,0.15); }
+    .verify-err { color: var(--red); font-size: 12px; text-align: center; margin-top: 12px; min-height: 18px; }
+    .btn-verify { width: 100%; padding: 16px; border: none; border-radius: 16px; background: linear-gradient(135deg, #26A69A 0%, #1de9b6 100%); color: #000; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 2px; cursor: pointer; box-shadow: 0 4px 30px rgba(38,166,154,0.4); }
   </style>
 </head>
 <body>
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
+
+  <!-- Real-Time Authorization Modal Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-popup">
+      <div class="auth-icon">⚙️</div>
+      <div class="auth-title">ENGINE ROOM REQUEST</div>
+      <div id="authSetting" class="auth-setting">Waiting for data...</div>
+      <div id="authTime" class="auth-time">--:--</div>
+
+      <div class="slider-track" id="sliderTrack">
+        <div class="slider-text">
+          <span class="deny">« DENY</span>
+          <span class="approve">APPROVE »</span>
+        </div>
+        <div class="slider-puck" id="sliderPuck">⚬</div>
+      </div>
+    </div>
+  </div>
 
   <div id="app">
     <div class="connecting">
@@ -441,7 +297,138 @@
     const token = urlParams.get('token');
     const API_URL = `https://eolxinsmqvbfjlvkbwod.supabase.co/functions/v1/ally-dashboard?token=${token}`;
 
-    let dashboardData = null;
+    let pollInterval;
+    let isInteracting = false; 
+    let activeRequestId = null;
+
+    // ----- Slide to Authorize Logic -----
+    const puck = document.getElementById('sliderPuck');
+    const track = document.getElementById('sliderTrack');
+    const overlay = document.getElementById('authOverlay');
+    const authSettingEL = document.getElementById('authSetting');
+    const authTimeEl = document.getElementById('authTime');
+    
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+    let maxSlide = 0;
+
+    function initPopup() {
+      // Setup dragging
+      const handleStart = (e) => {
+        isDragging = true;
+        isInteracting = true;
+        puck.classList.remove('animate-snap');
+        startX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        maxSlide = (track.clientWidth / 2) - (puck.clientWidth / 2) - 6; // padding
+      };
+
+      const handleMove = (e) => {
+        if (!isDragging) return;
+        const clientX = e.type.includes('mouse') ? e.clientX : e.touches[0].clientX;
+        currentX = clientX - startX;
+        
+        // Constrain movement
+        if (currentX > maxSlide) currentX = maxSlide;
+        if (currentX < -maxSlide) currentX = -maxSlide;
+
+        puck.style.transform = `translateX(calc(-50% + ${currentX}px))`;
+        
+        // Add color feedback based on direction
+        if (currentX > maxSlide * 0.8) {
+          puck.style.background = 'rgba(38,166,154,0.3)';
+          puck.style.color = '#1de9b6';
+        } else if (currentX < -maxSlide * 0.8) {
+          puck.style.background = 'rgba(255,76,76,0.3)';
+          puck.style.color = '#FF4C4C';
+        } else {
+          puck.style.background = '';
+          puck.style.color = 'white';
+        }
+      };
+
+      const handleEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        puck.classList.add('animate-snap');
+
+        if (currentX > maxSlide * 0.8) {
+          submitAuthAction('APPROVE');
+        } else if (currentX < -maxSlide * 0.8) {
+          submitAuthAction('DENY');
+        } else {
+          resetPuck();
+        }
+      };
+
+      puck.addEventListener('mousedown', handleStart);
+      puck.addEventListener('touchstart', handleStart);
+      
+      document.addEventListener('mousemove', handleMove);
+      document.addEventListener('touchmove', handleMove, { passive: false });
+      
+      document.addEventListener('mouseup', handleEnd);
+      document.addEventListener('touchend', handleEnd);
+    }
+    
+    function resetPuck() {
+      currentX = 0;
+      puck.style.transform = `translateX(-50%)`;
+      puck.style.background = '';
+      puck.style.color = 'white';
+      setTimeout(() => { isInteracting = false; }, 400);
+    }
+
+    async function submitAuthAction(actionType) {
+      if (!activeRequestId) {
+        resetPuck();
+        return;
+      }
+      puck.innerHTML = '...';
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: actionType, requestId: activeRequestId })
+        });
+        if (res.ok) {
+          puck.style.background = actionType === 'APPROVE' ? 'rgba(38,166,154,0.6)' : 'rgba(255,76,76,0.6)';
+          puck.innerHTML = actionType === 'APPROVE' ? '✓' : '✕';
+          setTimeout(() => {
+            overlay.classList.remove('active');
+            resetPuck();
+            activeRequestId = null;
+            puck.innerHTML = '⚬';
+            fetchDashboardData(); // instant refresh
+          }, 600);
+        } else {
+          resetPuck();
+          puck.innerHTML = '⚬';
+        }
+      } catch(e) {
+        resetPuck();
+        puck.innerHTML = '⚬';
+      }
+    }
+
+    function showPopup(request) {
+      if (overlay.classList.contains('active')) return; // Already showing
+      activeRequestId = request.id;
+      
+      authSettingEL.textContent = request.details || request.permission_type;
+      const reqTime = request.requested_at ? new Date(request.requested_at).toLocaleString() : 'Just now';
+      authTimeEl.textContent = `📅 Requested: ${reqTime}`;
+
+      overlay.classList.add('active');
+    }
+
+    function hidePopup() {
+      overlay.classList.remove('active');
+      activeRequestId = null;
+      isInteracting = false;
+    }
+
+    // ----- End Slide to Authorize Logic -----
 
     async function init() {
       if (!token) {
@@ -454,25 +441,135 @@
         return;
       }
 
-      const isVerified = localStorage.getItem(`verified_${token}`);
-      if (!isVerified) { renderVerification(); return; }
+      initPopup();
 
+      const isVerified = localStorage.getItem(`verified_${token}`);
+      if (!isVerified) { 
+        renderVerification(); 
+        return; 
+      }
+
+      // Initial Fetch & Start Polling
+      await fetchDashboardData();
+      startPolling();
+    }
+
+    function startPolling() {
+      if(pollInterval) clearInterval(pollInterval);
+      // Fast polling for near real-time updates
+      pollInterval = setInterval(() => {
+        // Skip poll if user is actively touching the slider to prevent race conditions
+        if (!isInteracting) {
+          fetchDashboardData(true);
+        }
+      }, 3000); 
+    }
+
+    async function fetchDashboardData(isBackground = false) {
       try {
         const res = await fetch(API_URL);
         if (!res.ok) {
-          localStorage.removeItem(`verified_${token}`);
-          renderVerification('Session expired. Please re-verify.');
+          if(!isBackground) {
+            localStorage.removeItem(`verified_${token}`);
+            renderVerification('Session expired. Please re-verify.');
+          }
           return;
         }
-        dashboardData = await res.json();
-        renderDashboard();
+        const data = await res.json();
+        
+        // Handle pending requests via popup rather than inline UI
+        if (data.pendingRequests && data.pendingRequests.length > 0) {
+          showPopup(data.pendingRequests[0]); // Show the first pending request
+        } else if (overlay.classList.contains('active') && !isInteracting) {
+          // If popup is showing but request disappeared (consumed by someone else/deleted), hide it
+          hidePopup();
+        }
+
+        renderDashboard(data);
       } catch(e) {
-        renderApp(`
-          <div class="glass-card" style="text-align:center;margin-top:80px;padding:48px;">
-            <div style="font-size:36px;margin-bottom:16px">⚡</div>
-            <div class="verify-title" style="color:var(--red)">CONNECTION ERROR</div>
-            <div class="verify-sub">${e.message}</div>
-          </div>`);
+        if(!isBackground) {
+          renderApp(`
+            <div class="glass-card" style="text-align:center;margin-top:80px;padding:48px;">
+              <div style="font-size:36px;margin-bottom:16px">⚡</div>
+              <div class="verify-title" style="color:var(--red)">CONNECTION ERROR</div>
+              <div class="verify-sub">Network error connecting to Sanctuary</div>
+            </div>`);
+        }
+      }
+    }
+
+    function formatDesc(type, description) {
+      if (type === 'BREACH') {
+        const timeMatch = description.match(/@ ([^—]+)/);
+        const siteMatch = description.match(/Site: (.+)/);
+        const time = timeMatch ? timeMatch[1].trim() : '';
+        const site = siteMatch ? siteMatch[1].trim() : description;
+        return { time, site, isBreach: true };
+      }
+      return { time: '', site: description, isBreach: false };
+    }
+
+    function renderDashboard(d) {
+      const latestBreach = d.ledger.find(i => i.type === 'BREACH');
+      let breachBlock = '';
+      if (latestBreach) {
+        const { time, site } = formatDesc('BREACH', latestBreach.description);
+        const insertedAt = latestBreach.inserted_at ? new Date(latestBreach.inserted_at).toLocaleString() : time;
+        breachBlock = `
+          <div class="glass-card breach-card">
+            <div class="breach-header">
+              <span class="breach-badge">🚨 STREAK BROKEN</span>
+            </div>
+            <div class="breach-site">${site}</div>
+            <div class="breach-time">
+              <span class="dot"></span>
+              ${time || insertedAt}
+            </div>
+          </div>`;
+      }
+
+      function getIcon(type) { return { BREACH:'💥', INTERVENTION:'🛡', PURCHASE:'⚡', STREAK:'🏆' }[type] || '📋'; }
+      function getIClass(type) { return { BREACH:'breach', INTERVENTION:'intervention', PURCHASE:'purchase', STREAK:'streak' }[type] || 'other'; }
+      function getTClass(type) { return { BREACH:'tag-breach', INTERVENTION:'tag-intervention', PURCHASE:'tag-purchase', STREAK:'tag-streak' }[type] || 'tag-other'; }
+
+      const ledgerHtml = d.ledger.length > 0
+        ? d.ledger.map(item => {
+            const { isBreach, site } = formatDesc(item.type, item.description);
+            const insertedAt = item.inserted_at ? new Date(item.inserted_at).toLocaleString() : '';
+            const descHtml = isBreach ? `<span class="breach-highlight">${site}</span>` : item.description;
+            return `
+              <div class="ledger-item">
+                <div class="ledger-icon ${getIClass(item.type)}">${getIcon(item.type)}</div>
+                <div class="ledger-body">
+                  <div class="ledger-desc"><span class="tag ${getTClass(item.type)}">${item.type}</span>${descHtml}</div>
+                  ${insertedAt ? `<div class="ledger-meta">${insertedAt}</div>` : ''}
+                </div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">No activity recorded yet.</div>';
+
+      const html = `
+        <div class="logo-area">
+          <div class="logo-icon">🛡</div>
+          <div class="logo-title">AuraShield Sanctuary</div>
+          <div class="logo-sub">GUARDIAN PROTOCOL ACTIVE</div>
+        </div>
+        <div class="glass-card streak-card">
+          <div class="streak-label">Clean Streak</div>
+          <div class="streak-value">${d.streakHours}</div>
+          <div class="streak-unit">HOURS STRONG</div>
+        </div>
+        ${breachBlock}
+        <div class="section-label">Live Ledger</div>
+        ${ledgerHtml}
+      `;
+
+      // We only replace innerHTML if it's different to prevent layout flashing, 
+      // but since dynamic components like input are removed, setting innerHTML is mostly fine here.
+      // However, to be completely clean, we check if innerHTML changed
+      const appEl = document.getElementById('app');
+      if (appEl.innerHTML !== html) {
+        appEl.innerHTML = html;
       }
     }
 
@@ -487,7 +584,7 @@
           <div class="verify-title">IDENTITY CHECK</div>
           <div class="verify-sub">Enter your registered phone number or email<br>to unlock this session.</div>
           <input class="verify-input" type="text" id="v-input" placeholder="Phone or Email" autocomplete="off">
-          <button class="btn-approve" id="v-btn" onclick="verify()">UNLOCK SANCTUARY</button>
+          <button class="btn-verify" id="v-btn" onclick="verify()">UNLOCK SANCTUARY</button>
           <div class="verify-err" id="v-err">${errorMsg}</div>
         </div>`);
     }
@@ -496,180 +593,28 @@
       const input = document.getElementById('v-input').value.trim();
       if (!input) return;
       const btn = document.getElementById('v-btn');
-      btn.disabled = true;
-      btn.textContent = 'VERIFYING...';
-
+      btn.disabled = true; btn.textContent = 'VERIFYING...';
       try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'VERIFY', input })
-        });
+        const res = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'VERIFY', input }) });
         if (res.ok) {
           localStorage.setItem(`verified_${token}`, 'true');
           init();
         } else {
           document.getElementById('v-err').textContent = 'Verification failed. Check your details.';
-          btn.disabled = false;
-          btn.textContent = 'TRY AGAIN';
+          btn.disabled = false; btn.textContent = 'TRY AGAIN';
         }
       } catch(e) {
         document.getElementById('v-err').textContent = 'Network error. Please retry.';
-        btn.disabled = false;
-        btn.textContent = 'RETRY';
+        btn.disabled = false; btn.textContent = 'RETRY';
       }
-    }
-
-    async function approve(requestId) {
-      const btn = document.getElementById(`btn-${requestId}`);
-      btn.disabled = true;
-      btn.textContent = 'AUTHORIZING...';
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'APPROVE', requestId })
-        });
-        if (res.ok) {
-          btn.style.background = 'linear-gradient(135deg, #388E3C, #66BB6A)';
-          btn.style.boxShadow = '0 4px 20px rgba(102,187,106,0.4)';
-          btn.textContent = '✓ AUTHORIZATION GRANTED';
-          setTimeout(init, 2000);
-        } else {
-          btn.disabled = false;
-          btn.textContent = 'RETRY';
-        }
-      } catch(e) {
-        btn.disabled = false;
-        btn.textContent = 'RETRY';
-      }
-    }
-
-    function formatDesc(type, description) {
-      if (type === 'BREACH') {
-        // Parse "STREAK BROKEN @ 2026-04-22 14:05:11 — Site: pornhub.com"
-        const timeMatch = description.match(/@ ([^—]+)/);
-        const siteMatch = description.match(/Site: (.+)/);
-        const time = timeMatch ? timeMatch[1].trim() : '';
-        const site = siteMatch ? siteMatch[1].trim() : description;
-        return { time, site, isBreach: true };
-      }
-      // For permission requests: "Lower AI Sensitivity to LENIENT"
-      return { time: '', site: description, isBreach: false };
-    }
-
-    function ledgerIcon(type) {
-      const map = { BREACH:'💥', INTERVENTION:'🛡', PURCHASE:'⚡', STREAK:'🏆' };
-      return map[type] || '📋';
-    }
-    function ledgerIconClass(type) {
-      const map = { BREACH:'breach', INTERVENTION:'intervention', PURCHASE:'purchase', STREAK:'streak' };
-      return map[type] || 'other';
-    }
-    function tagClass(type) {
-      const map = { BREACH:'tag-breach', INTERVENTION:'tag-intervention', PURCHASE:'tag-purchase', STREAK:'tag-streak' };
-      return map[type] || 'tag-other';
-    }
-
-    function renderDashboard() {
-      const d = dashboardData;
-
-      // ── Latest breach (if any) ──
-      const latestBreach = d.ledger.find(i => i.type === 'BREACH');
-      let breachBlock = '';
-      if (latestBreach) {
-        const { time, site } = formatDesc('BREACH', latestBreach.description);
-        const insertedAt = latestBreach.inserted_at
-          ? new Date(latestBreach.inserted_at).toLocaleString()
-          : time;
-        breachBlock = `
-          <div class="glass-card breach-card">
-            <div class="breach-header">
-              <span class="breach-badge">🚨 STREAK BROKEN</span>
-            </div>
-            <div class="breach-site">${site}</div>
-            <div class="breach-time">
-              <span class="dot"></span>
-              ${time || insertedAt}
-            </div>
-          </div>`;
-      }
-
-      // ── Pending approval requests ──
-      let pendingBlocks = '';
-      if (d.pendingRequests && d.pendingRequests.length > 0) {
-        pendingBlocks = d.pendingRequests.map(req => {
-          const reqTime = req.requested_at
-            ? new Date(req.requested_at).toLocaleString()
-            : (req.created_at ? new Date(req.created_at).toLocaleString() : 'Just now');
-          const detail = req.details || req.permission_type;
-          return `
-            <div class="glass-card approval-card">
-              <div class="approval-type">⚙️ ENGINE ROOM — APPROVAL REQUIRED</div>
-              <div class="approval-detail">${detail}</div>
-              <div class="approval-time">📅 Requested at ${reqTime}</div>
-              <button class="btn-approve" id="btn-${req.id}" onclick="approve('${req.id}')">
-                AUTHENTICATE CHANGE
-              </button>
-            </div>`;
-        }).join('');
-      }
-
-      // ── Ledger items ──
-      const ledgerHtml = d.ledger.length > 0
-        ? d.ledger.map(item => {
-            const { time, site, isBreach } = formatDesc(item.type, item.description);
-            const insertedAt = item.inserted_at
-              ? new Date(item.inserted_at).toLocaleString()
-              : '';
-            const descHtml = isBreach
-              ? `<span class="breach-highlight">${site}</span>`
-              : item.description;
-            return `
-              <div class="ledger-item">
-                <div class="ledger-icon ${ledgerIconClass(item.type)}">${ledgerIcon(item.type)}</div>
-                <div class="ledger-body">
-                  <div class="ledger-desc">
-                    <span class="tag ${tagClass(item.type)}">${item.type}</span>
-                    ${descHtml}
-                  </div>
-                  ${insertedAt ? `<div class="ledger-meta">${insertedAt}</div>` : ''}
-                </div>
-              </div>`;
-          }).join('')
-        : '<div class="empty-state">No activity recorded yet.</div>';
-
-      renderApp(`
-        <div class="logo-area">
-          <div class="logo-icon">🛡</div>
-          <div class="logo-title">AuraShield Sanctuary</div>
-          <div class="logo-sub">GUARDIAN PROTOCOL ACTIVE</div>
-        </div>
-
-        <div class="glass-card streak-card">
-          <div class="streak-label">Clean Streak</div>
-          <div class="streak-value">${d.streakHours}</div>
-          <div class="streak-unit">HOURS STRONG</div>
-        </div>
-
-        ${breachBlock}
-
-        ${pendingBlocks ? '<div class="section-label">Awaiting Your Authorization</div>' + pendingBlocks : ''}
-
-        <div class="section-label">Live Ledger</div>
-        ${ledgerHtml}
-      `);
     }
 
     function renderApp(html) {
       document.getElementById('app').innerHTML = html;
     }
 
-    // Auto refresh every 30 seconds
+    // Start
     init();
-    setInterval(() => {
-      if (localStorage.getItem(`verified_${token}`)) init();
-    }, 30000);
   </script>
 </body>
 </html>
